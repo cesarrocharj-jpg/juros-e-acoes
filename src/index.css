@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+:root { color-scheme: dark; }
+body { @apply bg-[#0b1220] text-slate-100 antialiased; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.panel { @apply rounded-xl border border-slate-700/60 bg-[#121b2e] p-4; }
+.input { @apply w-full rounded-lg border border-slate-700/60 bg-[#0d1627] px-3 py-2 text-[15px] text-slate-100 outline-none focus:ring-2 focus:ring-blue-500; }
+.btn { @apply rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-400 disabled:opacity-50; }
+.btn-ghost { @apply rounded-lg border border-slate-700/60 px-3 py-2 text-sm text-slate-300 hover:border-blue-500; }
+@keyframes flash { from { background: #1d3a5f } to { background: #121b2e } }
+.flash { animation: flash .8s }
