@@ -1,4 +1,4 @@
-import { one, type Req } from './_http'
+import { one, type Req } from './_http.js'
 
 // Só atende quem está logado e com acesso liberado (profiles.status = 'active').
 export async function requireActive(req: Req): Promise<boolean> {

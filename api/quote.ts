@@ -1,6 +1,6 @@
-import { requireActive } from './_auth'
-import { chart } from './_yahoo'
-import { one, type Req, type Res } from './_http'
+import { requireActive } from './_auth.js'
+import { chart } from './_yahoo.js'
+import { one, type Req, type Res } from './_http.js'
 
 export default async function handler(req: Req, res: Res) {
   try {
