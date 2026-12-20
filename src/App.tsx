@@ -4,10 +4,11 @@ import { configured, supabase, type Profile } from './lib/supabase'
 import { AuthScreen } from './features/auth/AuthScreen'
 import { Market } from './features/market/Market'
 import { Calculator } from './features/calc/Calculator'
+import { Plan } from './features/plan/Plan'
 import { Admin } from './features/admin/Admin'
 import type { CalcParams } from './lib/calc'
 
-type Tab = 'mercado' | 'calc' | 'admin'
+type Tab = 'mercado' | 'plano' | 'calc' | 'admin'
 
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
@@ -51,7 +52,7 @@ export default function App() {
     )
   }
 
-  const tabs: [Tab, string][] = [['mercado', 'Mercado'], ['calc', 'Calculadora'], ...(profile.is_admin ? ([['admin', 'Admin']] as [Tab, string][]) : [])]
+  const tabs: [Tab, string][] = [['mercado', 'Mercado'], ['plano', 'Meu plano'], ['calc', 'Calculadora'], ...(profile.is_admin ? ([['admin', 'Admin']] as [Tab, string][]) : [])]
   return (
     <>
       <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/60 bg-[#0b1220] px-5 py-3">
@@ -65,6 +66,7 @@ export default function App() {
       </header>
       <main className="mx-auto max-w-6xl p-4 md:p-5">
         {tab === 'mercado' && <Market userId={profile.id} onSimulate={(p) => { setSeed(p); setTab('calc') }} />}
+        {tab === 'plano' && <Plan />}
         {tab === 'calc' && <Calculator userId={profile.id} seed={seed} />}
         {tab === 'admin' && profile.is_admin && <Admin selfId={profile.id} />}
       </main>
